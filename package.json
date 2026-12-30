@@ -1,0 +1,25 @@
+{
+  "name": "sponsor-poster-player",
+  "version": "1.0.0",
+  "description": "Full-screen 16:9 event sponsor poster slideshow for Windows",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.eventtools.sponsorposterplayer",
+    "productName": "Sponsor Poster Player",
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "renderer.js", "assets/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}

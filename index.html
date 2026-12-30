@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsor Poster Player</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SP</span><div><strong>Sponsor Poster Player</strong><small>Event display · 16:9 landscape</small></div></div>
+    <div class="top-actions"><button id="addBtn" class="primary">＋ Add posters</button><button id="playBtn">▶ Start slideshow</button><button id="fullscreenBtn">⛶ Fullscreen</button></div>
+  </header>
+  <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" multiple hidden>
+  <main>
+    <section class="stage-wrap">
+      <div class="stage-head"><span>LIVE PREVIEW</span><span id="slideCounter">0 / 0</span></div>
+      <div class="stage" id="stage">
+        <div class="empty-state" id="emptyState"><div class="empty-icon">▧</div><h2>Add your sponsor posters</h2><p>Posters are displayed in a 16:9 frame.</p><button class="primary" id="emptyAddBtn">Choose poster images</button></div>
+        <img id="slideA" class="slide active" alt="Current sponsor poster">
+        <img id="slideB" class="slide" alt="Next sponsor poster">
+        <div class="stage-hint" id="stageHint">PREVIEW · 16:9</div>
+      </div>
+      <div class="transport"><button id="prevBtn" aria-label="Previous poster">⏮</button><button id="nextBtn" aria-label="Next poster">⏭</button><span id="currentName">No poster selected</span><span class="spacer"></span><label class="toggle"><input type="checkbox" id="loopToggle" checked> Loop</label></div>
+    </section>
+    <aside class="panel">
+      <section class="panel-section"><div class="section-title"><h3>Slideshow settings</h3><span class="pill">16:9</span></div>
+        <label class="field-label" for="duration">Time per poster <b id="durationValue">6 sec</b></label><input id="duration" type="range" min="2" max="30" value="6">
+        <label class="field-label" for="effect">Transition effect</label><select id="effect">
+          <option value="random">Random · mix all effects</option>
+          <option value="fade">01 · Fade</option><option value="zoom-in">02 · Zoom in</option><option value="zoom-out">03 · Zoom out</option><option value="slide-left">04 · Slide left</option><option value="slide-right">05 · Slide right</option><option value="slide-up">06 · Slide up</option><option value="slide-down">07 · Slide down</option><option value="flip-x">08 · Flip horizontal</option><option value="flip-y">09 · Flip vertical</option><option value="rotate">10 · Rotate</option><option value="blur">11 · Blur dissolve</option><option value="wipe-left">12 · Wipe left</option><option value="wipe-right">13 · Wipe right</option><option value="wipe-up">14 · Wipe up</option><option value="wipe-down">15 · Wipe down</option><option value="circle">16 · Circle reveal</option><option value="diagonal">17 · Diagonal reveal</option><option value="kenburns">18 · Ken Burns</option><option value="flash">19 · Flash</option><option value="swing">20 · Swing</option>
+        </select>
+        <label class="field-label" for="fit">Poster display</label><select id="fit"><option value="contain">Fit entire poster (no crop)</option><option value="cover">Fill frame (may crop edges)</option></select>
+        <button id="testBtn" class="wide">↻ Preview transition</button>
+      </section>
+      <section class="panel-section playlist-section"><div class="section-title"><h3>Poster playlist</h3><span class="count" id="playlistCount">0 posters</span></div><div id="playlist" class="playlist"><p class="muted">Your added posters will appear here.</p></div><div class="playlist-actions"><button id="removeBtn">Remove selected</button><button id="clearBtn">Clear all</button></div></section>
+      <footer class="panel-footer">Designed for event LED screens and projector displays.</footer>
+    </aside>
+  </main>
+  <script src="renderer.js"></script>
+</body></html>
